@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planeta – Dragon Ball Z</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <script src="../js/utilidades.js"></script>
+    <script src="../js/consumirapi.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>⚡ Dragon Ball Z</h1>
+        <p>Información del Planeta</p>
+    </header>
+
+    <div class="planetaContenedor">
+
+        <!-- Botón volver al personaje -->
+        <a class="btnVolver" href="javascript:history.back()">← Volver</a>
+
+        <!-- Card planeta -->
+        <div class="planetaCard">
+            <img id="imgPlaneta" src="" alt="Planeta">
+            <h2 id="nombrePlaneta"></h2>
+        </div>
+
+        <!-- Tabla datos planeta -->
+        <div class="tablaDetalle">
+            <table>
+                <tr>
+                    <td>¿Destruido?</td>
+                    <td id="isDestroyed"></td>
+                </tr>
+                <tr>
+                    <td>Descripción</td>
+                    <td id="descripcionPlaneta"></td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        var parametros = new URLSearchParams(window.location.search)
+        var idPlaneta = parametros.get('id')
+        consumirAPIPlaneta(idPlaneta)
+    </script>
+
+</body>
+</html>

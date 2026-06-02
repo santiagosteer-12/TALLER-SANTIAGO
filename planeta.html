@@ -1,0 +1,141 @@
+// ============================================================
+// CONSUMIRAPI.JS  –  Llamadas a la Dragon Ball Z API
+// Mismo patrón que el proyecto de Países
+// ============================================================
+
+/* ---- RF1: Obtener todos los personajes ---- */
+function consumirAPI() {
+    var url = 'https://dragonball-api.com/api/characters?limit=58';
+
+    fetch(url)
+        .then(respuesta => respuesta.json())
+        .then(data => poblarPersonajes(data.items))
+        .catch(error => mostrarError('No se pudo cargar la lista de personajes.'));
+}
+
+/* ---- RF2: Obtener personaje por ID ---- */
+function consumirAPIconId(id) {
+    var url = 'https://dragonball-api.com/api/characters/' + id;
+
+    fetch(url)
+        .then(respuesta => respuesta.json())
+        .then(personaje => mostrarDatosPersonaje(personaje))
+        .catch(error => mostrarError('No se pudo cargar la información del personaje.'));
+}
+
+/* ---- RF3: Obtener planeta por ID ---- */
+function consumirAPIPlaneta(idPlaneta) {
+    var url = 'https://dragonball-api.com/api/planets/' + idPlaneta;
+
+    fetch(url)
+        .then(respuesta => respuesta.json())
+        .then(planeta => mostrarDatosPlaneta(planeta))
+        .catch(error => mostrarError('No se pudo cargar la información del planeta.'));
+}
+
+/* ---- RF1: Poblar grid con personajes ---- */
+function poblarPersonajes(personajes) {
+    var divPadre = document.getElementById('divPadre');
+
+    // Limpiar loading
+    divPadre.innerHTML = '';
+
+    for (const personaje of personajes) {
+
+        // Contenedor-card (es un <a> para cumplir el requisito de clic)
+        var linkCard = crearElemento('a');
+        linkCard.classList.add('personaje');
+        linkCard.href = '../pages/personaje.html?id=' + personaje.id;
+
+        // Imagen
+        var imagen = crearElementoImagen(
+            personaje.image || 'https://dragonball-api.com/logo.webp',
+            personaje.name
+        );
+
+        // Nombre
+        var nombre = crearElementoTexto('p', personaje.name);
+
+        // Raza (info extra)
+        var raza = crearElementoTexto('p', personaje.race || '');
+        raza.classList.add('raza');
+
+        adicionarElementoAContenedor(imagen, linkCard);
+        adicionarElementoAContenedor(nombre, linkCard);
+        adicionarElementoAContenedor(raza, linkCard);
+        adicionarElementoAContenedor(linkCard, divPadre);
+    }
+}
+
+/* ---- RF2: Mostrar datos del personaje ---- */
+function mostrarDatosPersonaje(personaje) {
+
+    // Imagen y nombre en el header
+    var imgPersonaje = document.getElementById('imgPersonaje');
+    var nombrePersonaje = document.getElementById('nombrePersonaje');
+    var subtituloPersonaje = document.getElementById('subtituloPersonaje');
+
+    if (imgPersonaje) {
+        imgPersonaje.src = personaje.image || 'https://dragonball-api.com/logo.webp';
+        imgPersonaje.alt = personaje.name;
+    }
+    if (nombrePersonaje) nombrePersonaje.innerHTML = personaje.name;
+    if (subtituloPersonaje) subtituloPersonaje.innerHTML = personaje.race + ' · ' + personaje.affiliation;
+
+    // Celdas de la tabla
+    var campos = {
+        'ki':          personaje.ki,
+        'maxKi':       personaje.maxKi,
+        'raza':        personaje.race,
+        'genero':      personaje.gender,
+        'afiliacion':  personaje.affiliation,
+        'descripcion': personaje.description
+    };
+
+    for (var campo in campos) {
+        var celda = document.getElementById(campo);
+        if (celda) celda.innerHTML = campos[campo] || '—';
+    }
+
+    // Botón "Ver planeta"
+    var btnPlaneta = document.getElementById('btnPlaneta');
+    if (btnPlaneta) {
+        if (personaje.originPlanet && personaje.originPlanet.id) {
+            btnPlaneta.href = '../pages/planeta.html?id=' + personaje.originPlanet.id;
+            btnPlaneta.style.display = 'inline-block';
+        } else {
+            btnPlaneta.style.display = 'none';
+        }
+    }
+}
+
+/* ---- RF3: Mostrar datos del planeta ---- */
+function mostrarDatosPlaneta(planeta) {
+
+    var imgPlaneta = document.getElementById('imgPlaneta');
+    var nombrePlaneta = document.getElementById('nombrePlaneta');
+
+    if (imgPlaneta) {
+        imgPlaneta.src = planeta.image || '';
+        imgPlaneta.alt = planeta.name;
+    }
+    if (nombrePlaneta) nombrePlaneta.innerHTML = planeta.name;
+
+    var campos = {
+        'isDestroyed': planeta.isDestroyed ? 'Sí' : 'No',
+        'descripcionPlaneta': planeta.description
+    };
+
+    for (var campo in campos) {
+        var celda = document.getElementById(campo);
+        if (celda) celda.innerHTML = campos[campo] || '—';
+    }
+}
+
+/* ---- Mostrar error en pantalla ---- */
+function mostrarError(mensaje) {
+    var divPadre = document.getElementById('divPadre');
+    if (divPadre) {
+        divPadre.innerHTML = '<p style="color:#ff4444;text-align:center;grid-column:1/-1;padding:40px;">' + mensaje + '</p>';
+    }
+}

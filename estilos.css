@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle Personaje – Dragon Ball Z</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <script src="../js/utilidades.js"></script>
+    <script src="../js/consumirapi.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>⚡ Dragon Ball Z</h1>
+        <p>Detalle del personaje</p>
+    </header>
+
+    <div class="detalleContenedor">
+
+        <!-- Botón volver -->
+        <a class="btnVolver" href="../index.html">← Volver</a>
+
+        <!-- Header con imagen y nombre -->
+        <div class="detalleHeader">
+            <img id="imgPersonaje" src="" alt="Personaje">
+            <div>
+                <h2 id="nombrePersonaje"></h2>
+                <p id="subtituloPersonaje"></p>
+            </div>
+        </div>
+
+        <!-- Tabla con información detallada -->
+        <div class="tablaDetalle">
+            <table>
+                <tr>
+                    <td>Ki</td>
+                    <td id="ki"></td>
+                </tr>
+                <tr>
+                    <td>Ki Máximo</td>
+                    <td id="maxKi"></td>
+                </tr>
+                <tr>
+                    <td>Raza</td>
+                    <td id="raza"></td>
+                </tr>
+                <tr>
+                    <td>Género</td>
+                    <td id="genero"></td>
+                </tr>
+                <tr>
+                    <td>Afiliación</td>
+                    <td id="afiliacion"></td>
+                </tr>
+                <tr>
+                    <td>Descripción</td>
+                    <td id="descripcion"></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- RF3: Botón ver planeta -->
+        <a class="btnPlaneta" id="btnPlaneta" href="#">🌍 Ver Planeta</a>
+
+    </div>
+
+    <script>
+        var parametros = new URLSearchParams(window.location.search)
+        var idPersonaje = parametros.get('id')
+        consumirAPIconId(idPersonaje)
+    </script>
+
+</body>
+</html>
